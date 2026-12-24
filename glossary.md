@@ -18,6 +18,7 @@
 | LineItem | One row of an invoice: what, how much, at what price (stavka) | LineItemId |
 | Manager | Building manager (upravitelj zgrade) | ManagerId or role |
 | Representative | Co-owners' representative (predstavnik suvlasnika) | RepresentativeId or role |
+| Property | A real-estate unit (parcel or building) that can be monitored in the wider PropTech view | PropertyId |
 
 ## Building and people
 | Canonical name | Meaning | Where it lives |
@@ -27,6 +28,7 @@
 | Manager | Upravitelj zgrade | access, documents |
 | Representative | Predstavnik suvlasnika | access, finances |
 | CouncilMember | Vijećnik | access |
+| Property | Parcel or real-estate unit (may link to Building) | PropTech expansion |
 
 ## Knowledge and communication
 | Canonical name | Meaning | Where it lives |
@@ -55,3 +57,4 @@
 | stavka | LineItem |
 | baza znanja | KnowledgeBase |
 | chunk | KnowledgeBaseChunk |
+| čestica / parcela (in English docs) | Property |
