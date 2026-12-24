@@ -14,6 +14,7 @@
 | Building | One residential building with its co-owners; the unit everything hangs on | BuildingId |
 | CoOwner | A person who owns a part of a building (suvlasnik) | CoOwnerId |
 | KnowledgeBase | The building's documents and what is read from them, which the AI chat answers from | KnowledgeBaseId or per Building |
+| KnowledgeBaseChunk | One searchable chunk of a document (text + embedding + tsvector) | ChunkId |
 | LineItem | One row of an invoice: what, how much, at what price (stavka) | LineItemId |
 | Manager | Building manager (upravitelj zgrade) | ManagerId or role |
 | Representative | Co-owners' representative (predstavnik suvlasnika) | RepresentativeId or role |
@@ -31,7 +32,9 @@
 | Canonical name | Meaning | Where it lives |
 |---|---|---|
 | KnowledgeBase | Baza znanja of building documents | knowledge-base area |
+| KnowledgeBaseChunk | Chunk with Embedding and Tsvector for hybrid search | schemas/knowledge-base-chunk.md |
 | Document | Any document about a building | document intake |
+| DocumentType | Type of document used for optional filter | KnowledgeBaseChunk |
 | ChatMessage | Message in AI chat or channels | communication |
 
 ## Finance
@@ -51,3 +54,4 @@
 | predstavnik | Representative |
 | stavka | LineItem |
 | baza znanja | KnowledgeBase |
+| chunk | KnowledgeBaseChunk |
