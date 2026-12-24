@@ -1,6 +1,6 @@
 # 03 · Technical module
 
-**Updated** 2026-12-24 · Version 1.2 · Status: Draft
+**Updated** 2026-12-24 · Version 1.3 · Status: Draft
 
 This document holds strategic thinking about technology and its cost for CRO.Land. It names repositories, servers, databases, costs and architectural rules. Secrets never enter the repository.
 
@@ -23,6 +23,7 @@ Names only, per environment (staging / production). Secrets stay in the hosting 
 ## Binding architectural rules and decisions
 1. **Hybrid search for knowledge base (RAG).** Vector similarity (pgvector) + BM25 full-text search in the same PostgreSQL database. Filter by BuildingId and DocumentType before search. Rank fusion (e.g. Reciprocal Rank Fusion) of the two result sets. Reranker optional and only if precision requires it.
    - **Confirmed by the owner, 2026-12-24:** „potvrđujem hybrid BM25 + vector kao obvezujući za MVP“.
+   - Detailed algorithm and schema: [schemas/knowledge-base-chunk.md](../schemas/knowledge-base-chunk.md).
 2. **AI cost discipline.** Default to a cheap model (GPT-4o mini or Claude Haiku 5.5). Prompt caching, short context (top-3 chunks), answer caching by (BuildingId + normalised question), and hybrid routing (cheap model for simple questions). See AI cost model below.
 3. Release order and further decisions: to be decided. Decisions about code live in the code repository's docs/decisions/; this repository only links to them.
 
@@ -31,7 +32,8 @@ Existing: planning repository. Planned: backend and frontend (status Planned). W
 
 **RAG pipeline (binding for MVP):**
 - Document intake → parse → chunk (400–600 tokens) → embed (text-embedding-3-small or equivalent) + store BM25 index (Postgres tsvector).
-- Query: embed question + BM25 on same BuildingId filter → fuse ranks → top-3 chunks → LLM with short system prompt + citations → cache answer.
+- Query: embed question + BM25 on same BuildingId filter → fuse ranks (RRF) → top-3 chunks → LLM with short system prompt + citations → cache answer.
+- Schema and exact steps: [schemas/knowledge-base-chunk.md](../schemas/knowledge-base-chunk.md).
 
 ## Interfaces and storage boundaries
 Who owns which data and which system may write it — to be defined with access rules (G-003).
@@ -60,6 +62,7 @@ All figures are illustrative; measure in staging.
 ## Linked documents
 - [04](04-functional-mvp.md) — MVP boundary that constrains technical depth
 - [G-001](../goals/G-001-building-knowledge-base-and-ai-chat.md) — knowledge base and chat
+- [schemas/knowledge-base-chunk.md](../schemas/knowledge-base-chunk.md) — hybrid search schema and algorithm
 
 ## Changelog
 | Date | Version | Change |
@@ -67,3 +70,4 @@ All figures are illustrative; measure in staging.
 | 2026-12-24 | 1.0 | First version |
 | 2026-12-24 | 1.1 | Added hybrid BM25 + vector search proposal, AI cost model and optimisations |
 | 2026-12-24 | 1.2 | Owner confirmed hybrid BM25 + vector as binding for MVP |
+| 2026-12-24 | 1.3 | Added detailed hybrid search algorithm and KnowledgeBaseChunk schema |
