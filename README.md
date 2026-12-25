@@ -1,6 +1,6 @@
 # cro-land-strategy-plan-project-goal
 
-The map of the **goals, projects and tasks** of the CRO.Land project: building maintenance and PropTech ecosystem in Croatia. What the project is: [`odrzavanje-description.md`](odrzavanje-description.md) (to be renamed).
+The map of the **goals, projects and tasks** of the CRO.Land project: building maintenance and PropTech ecosystem in Croatia. What the project is: [`croland-description.md`](croland-description.md).
 
 It is built on the same form as `buyerfy/buyerfy-task-goal-project`: the hierarchy, the rules, the templates, the check and the workflows.
 
@@ -21,10 +21,10 @@ Goal  (what we want to achieve, measurable)
 ```
 README.md                  this file
 CLAUDE.md                  the same rules, written for Claude sessions
-odrzavanje-description.md  what the project is (legacy name, to be aligned)
-odrzavanje-goal.md         index of goals
-odrzavanje-project.md      index of projects
-odrzavanje-task.md         index of tasks
+croland-description.md     what the project is
+croland-goal.md            index of goals
+croland-project.md         index of projects
+croland-task.md            index of tasks
 goals/
   _template.md             template for one goal
   G-001-<slug>.md          one file per goal
@@ -61,7 +61,7 @@ An area says which part of the work a project or task belongs to.
 
 **This repository is the only source of truth** for what the project wants to achieve, what is being done and by whom.
 
-1. **Read in this order before you start.** [`odrzavanje-description.md`](odrzavanje-description.md), then the **goal**, then the **project**, then the **task**.
+1. **Read in this order before you start.** [`croland-description.md`](croland-description.md), then the **goal** ([`croland-goal.md`](croland-goal.md)), then the **project** ([`croland-project.md`](croland-project.md)), then the **task** ([`croland-task.md`](croland-task.md)).
 2. **Reserve the work before you start it.** Work with no task is not started.
 3. **`Blocked` always has a reason.**
 4. **Close it here.** A merged pull request makes its task `Done`.

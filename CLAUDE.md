@@ -6,13 +6,13 @@ This repository is the map of the **goals, projects and tasks** of the CRO.Land 
 
 1. `git fetch origin && git log --oneline -10 origin/main`. Several sessions write here at once. Start from the latest `main`, never from an old clone.
 2. Check the open pull requests. A goal, project or task number taken in an open pull request is taken.
-3. Find the goal and project your work belongs to.
+3. Find the goal and project your work belongs to in [`croland-goal.md`](croland-goal.md) and [`croland-project.md`](croland-project.md).
 
 ## Coordination
 
 This repository is the **only source of truth** for goals, projects and tasks.
 
-1. **Read first, in this order:** description, the goal, the project, then the task.
+1. **Read first, in this order:** [`croland-description.md`](croland-description.md), the goal, the project, then the task in [`croland-task.md`](croland-task.md).
 2. **Reserve before you start:** set the task to `Active`, or create it as `Active`.
 3. **`Blocked` has a reason.**
 4. **Close it here:** `Done` after the merge, `Dropped` with the reason.
