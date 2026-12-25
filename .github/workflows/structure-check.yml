@@ -1,14 +1,14 @@
 name: Goals, projects and tasks agree
 
-# Every goal, project and task file has one row in its index with the same status, and points at a parent that
-# exists. Runs on pull requests and on pushes to main, so a drift is
-# visible on the commit that made it. The script and its tests: scripts/check_structure.py.
+# Every goal, project and task file has one row in its cro-land-* index with the same status, and points at a parent
+# that exists. archive/ is ignored; discussions/ is accepted. Runs on pull requests and on pushes to the default
+# branch, so a drift is visible on the commit that made it. The script and its tests: scripts/check_structure.py.
 
 on:
   pull_request:
-    branches: [main]
+    branches: [claude/hopeful-galileo-luewrc]
   push:
-    branches: [main]
+    branches: [claude/hopeful-galileo-luewrc]
 
 permissions:
   contents: read
