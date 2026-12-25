@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Check that goals, projects and tasks agree with each other and with their indexes.
+"""Check that goals, projects and tasks agree with each other and with their cro-land-* indexes.
 
 Run from the repository root:  python3 scripts/check_structure.py
 Exit code 0 = no errors (warnings are printed but do not fail), 1 = at least one error.
 Standard library only, so it runs anywhere Python 3.9+ does.
+
+archive/ is ignored. discussions/ is accepted: README.md and notes named YYYY-MM-DD-<slug>.md.
 """
 from __future__ import annotations
 
@@ -17,11 +19,12 @@ STATUSES = {"Proposed", "Active", "Blocked", "Done", "Dropped"}
 
 KINDS = {
     # prefix: (folder, index file, field that names the parent, parent prefix)
-    "G": ("goals", "odrzavanje-goal.md", None, None),
-    "P": ("projects", "odrzavanje-project.md", "Goal", "G"),
-    "T": ("tasks", "odrzavanje-task.md", "Project", "P"),
+    "G": ("goals", "cro-land-goal.md", None, None),
+    "P": ("projects", "cro-land-project.md", "Goal", "G"),
+    "T": ("tasks", "cro-land-task.md", "Project", "P"),
 }
 
+DISCUSSION_NAME = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
 FILE_NAME = re.compile(r"^(?P<id>[GPT]-\d{3})-[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
 TITLE = re.compile(r"^# (?P<id>[GPT]-\d{3}) · \S")
 FIELD = re.compile(r"^- \*\*(?P<name>[^*]+):\*\* ?(?P<value>.*)$")
@@ -180,7 +183,34 @@ def check(root: Path) -> Report:
             if item_id.startswith(prefix) and item_id not in rows:
                 report.error(index_name, f"{item_id} ({folder}/{item.path.name}) has no row")
 
+    check_discussions(root, report)
     return report
+
+
+def check_discussions(root: Path, report: Report) -> None:
+    """discussions/ is optional. When present, notes are YYYY-MM-DD-<slug>.md plus README.md."""
+    directory = root / "discussions"
+    if not directory.exists():
+        return
+    if not directory.is_dir():
+        report.error("discussions", "must be a folder")
+        return
+    for path in sorted(directory.iterdir()):
+        if path.name.startswith("."):
+            continue
+        rel = f"discussions/{path.name}"
+        if path.is_dir():
+            report.error(rel, "discussions/ holds only README.md and dated notes")
+            continue
+        if path.name == "README.md":
+            continue
+        if not DISCUSSION_NAME.match(path.name):
+            report.error(rel, "file name must be YYYY-MM-DD-<slug>.md (lowercase English slug)")
+            continue
+        try:
+            dt.date.fromisoformat(path.name[:10])
+        except ValueError:
+            report.error(rel, f"date '{path.name[:10]}' is not a valid YYYY-MM-DD")
 
 
 def main(argv: list[str]) -> int:

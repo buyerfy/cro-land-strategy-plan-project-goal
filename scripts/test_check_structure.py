@@ -44,9 +44,9 @@ class CheckStructureTests(unittest.TestCase):
             "goals/G-001-goal-one.md": GOAL,
             "projects/P-001-project-one.md": PROJECT,
             "tasks/T-001-task-one.md": TASK,
-            "odrzavanje-goal.md": GOAL_INDEX,
-            "odrzavanje-project.md": PROJECT_INDEX,
-            "odrzavanje-task.md": TASK_INDEX,
+            "cro-land-goal.md": GOAL_INDEX,
+            "cro-land-project.md": PROJECT_INDEX,
+            "cro-land-task.md": TASK_INDEX,
         }
 
     def tearDown(self):
@@ -65,7 +65,7 @@ class CheckStructureTests(unittest.TestCase):
         self.assertEqual([], report.warnings)
 
     def test_status_differs_between_index_and_file(self):
-        self.files["odrzavanje-task.md"] = TASK_INDEX.replace("| Done |", "| Active |")
+        self.files["cro-land-task.md"] = TASK_INDEX.replace("| Done |", "| Active |")
         self.assertIn("T-001 is 'Active' in the index but 'Done' in its file", "\n".join(self.run_check().errors))
 
     def test_unknown_status(self):
@@ -77,11 +77,11 @@ class CheckStructureTests(unittest.TestCase):
         self.assertIn("Project P-009 does not exist", "\n".join(self.run_check().errors))
 
     def test_file_without_index_row(self):
-        self.files["odrzavanje-task.md"] = TASK_INDEX.splitlines()[0] + "\n"
+        self.files["cro-land-task.md"] = TASK_INDEX.splitlines()[0] + "\n"
         self.assertIn("T-001 (tasks/T-001-task-one.md) has no row", "\n".join(self.run_check().errors))
 
     def test_row_without_file(self):
-        self.files["odrzavanje-task.md"] = TASK_INDEX + "| [T-002](tasks/T-002-ghost.md) | Ghost | P-001 | Proposed |\n"
+        self.files["cro-land-task.md"] = TASK_INDEX + "| [T-002](tasks/T-002-ghost.md) | Ghost | P-001 | Proposed |\n"
         self.assertIn("row T-002 has no file", "\n".join(self.run_check().errors))
 
     def test_title_and_file_name_disagree(self):
@@ -105,6 +105,45 @@ class CheckStructureTests(unittest.TestCase):
         report = self.run_check()
         self.assertEqual([], report.errors)
         self.assertIn("## Projects does not list P-001", "\n".join(report.warnings))
+
+    def test_archive_is_ignored(self):
+        self.files["archive/odrzavanje/goals/G-001-old.md"] = "# not a live goal\n"
+        self.files["archive/odrzavanje/odrzavanje-goal.md"] = (
+            "| ID | Goal | Status |\n|---|---|---|\n| [G-001](goals/G-001-old.md) | Old | Proposed |\n"
+        )
+        report = self.run_check()
+        self.assertEqual([], report.errors)
+        self.assertEqual([], report.warnings)
+
+    def test_discussions_folder_is_accepted(self):
+        self.files["discussions/README.md"] = "# Discussions\n"
+        self.files["discussions/2026-12-25-roles-and-registries.md"] = "# Roles and registries\n"
+        report = self.run_check()
+        self.assertEqual([], report.errors)
+        self.assertEqual([], report.warnings)
+
+    def test_missing_discussions_folder_is_accepted(self):
+        report = self.run_check()
+        self.assertEqual([], report.errors)
+
+    def test_bad_discussion_file_name(self):
+        self.files["discussions/notes.md"] = "# Notes\n"
+        self.assertIn("file name must be YYYY-MM-DD-<slug>.md", "\n".join(self.run_check().errors))
+
+    def test_empty_indexes_are_valid(self):
+        self.files = {
+            "goals/_template.md": "# G-NNN\n",
+            "projects/_template.md": "# P-NNN\n",
+            "tasks/_template.md": "# T-NNN\n",
+            "cro-land-goal.md": "| ID | Goal | Status | Projects |\n|---|---|---|---|\n",
+            "cro-land-project.md": "| ID | Project | Goal | Status |\n|---|---|---|---|\n",
+            "cro-land-task.md": "| ID | Task | Project | Status |\n|---|---|---|---|\n",
+            "discussions/README.md": "# Discussions\n",
+            "archive/README.md": "# Archive\n",
+        }
+        report = self.run_check()
+        self.assertEqual([], report.errors)
+        self.assertEqual([], report.warnings)
 
 
 if __name__ == "__main__":
